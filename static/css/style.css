@@ -292,6 +292,7 @@ article h2 {
 
 pre.chroma {
     display: block;
+    background: transparent;
     overflow: auto;
     max-height: var(--height-1);
     margin: var(--space-1);
