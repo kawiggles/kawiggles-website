@@ -25,7 +25,7 @@ func main() {
 
 	posts, err := parsePosts("./posts")
 	if err != nil {
-		log.Panic("failed to parse blog posts: %v\n", err)
+		log.Panicf("failed to parse blog posts: %v\n", err)
 	}
 	blog := Blog { Posts: posts }
 

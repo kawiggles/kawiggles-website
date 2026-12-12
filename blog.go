@@ -83,7 +83,7 @@ func parsePost(path string) (Post, error) {
 				highlighting.WithStyle("rose-pine-dawn"),
 				highlighting.WithFormatterOptions(
 					chromahtml.WithClasses(true),
-					chromahtml.WithLineNumbers(false),
+					chromahtml.WithLineNumbers(true),
 				),
 			),
 		),

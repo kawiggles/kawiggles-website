@@ -40,6 +40,8 @@
     --space-1: 0.5rem;
     --space-2: 1rem;
     --space-3: 2rem;
+    
+    --height-1: 32rem;
 }
 
 /* ===================================================================
@@ -118,14 +120,6 @@ main {
     max-width: 42rem;
     margin: 0 auto;
     padding: var(--space-3) var(--space-2);
-}
-
-pre code {
-  display: block;
-  background: none;
-  padding: 0;
-  border-radius: 0;
-  font-size: var(--font-normal);
 }
 
 img {
@@ -294,6 +288,19 @@ article h2 {
     font-family: var(--font-display);
     text-align: justify;
     padding: 0 var(--space-2);
+}
+
+pre.chroma {
+    display: block;
+    overflow: auto;
+    max-height: var(--height-1);
+    margin: var(--space-1);
+    padding: var(--space-2);
+    border: 1px solid #dfdad9;
+    border-radius: 6px;
+    font-size: var(--font-small);
+    tab-size: 4;
+    line-height: 1.25;
 }
 
 /* ===================================================================
