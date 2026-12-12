@@ -9,7 +9,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/yuin/goldmark"
+	chromahtml "github.com/alecthomas/chroma/v3/formatters/html"
+	highlighting "github.com/yuin/goldmark-highlighting/v3"
+	"github.com/yuin/goldmark/v2/extension"
+	"github.com/yuin/goldmark/v2/parser"
+	"github.com/yuin/goldmark/v2/renderer/html"
 	"gopkg.in/yaml.v3"
 )
 
@@ -58,6 +62,7 @@ func parsePost(path string) (Post, error) {
 		return Post{}, err
 	}
 	parts := strings.SplitN(string(raw), "---", 3)
+	src := []byte(parts[2])
 
 	var post Post
 	err = yaml.Unmarshal([]byte(parts[1]), &post)
@@ -65,8 +70,27 @@ func parsePost(path string) (Post, error) {
 		return Post{}, err
 	}
 
+	p := parser.New(parser.WithExtensions(
+		extension.NewGFMParser(),
+		highlighting.NewParser(),
+	))
+
+	r := html.New(
+		html.WithUnsafe(),
+		html.WithExtensions(
+			extension.NewGFMHTMLRenderer(),
+			highlighting.NewHTMLRenderer(
+				highlighting.WithStyle("rose-pine-dawn"),
+				highlighting.WithFormatterOptions(
+					chromahtml.WithClasses(true),
+					chromahtml.WithLineNumbers(true),
+				),
+			),
+		),
+	)
+
 	var buf bytes.Buffer
-	err = goldmark.Convert([]byte(parts[2]), &buf)
+	err = r.Render(&buf, src, p.Parse(src))
 	if err != nil {
 		return Post{}, err
 	}
