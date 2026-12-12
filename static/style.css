@@ -120,6 +120,14 @@ main {
     padding: var(--space-3) var(--space-2);
 }
 
+pre code {
+  display: block;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: var(--font-normal);
+}
+
 img {
     max-width: 100%;
     height: auto;
