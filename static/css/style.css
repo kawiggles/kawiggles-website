@@ -368,3 +368,35 @@ pre.chroma {
     border-bottom-color: var(--color-ink);
 }
 
+/* ===================================================================
+   Resume download button
+   =================================================================== */
+.resume {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0.6em 1.25em;
+    border: 1px solid #111111;
+    border-radius: 2px;
+    background: transparent;
+    color: #111111;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.resume:hover {
+    background: #111111;
+    color: #FAFAF8;
+}
+
+.resume:active {
+    background: #333333;
+}
+
+.resume:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 3px;
+}
